@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Color Generator</title>
+
+<style>
+
+/* Page Background */
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Main Container */
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    width:90%;
+    max-width:400px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Title */
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+/* Color Box */
+.box{
+    width:100%;
+    height:180px;
+    background:#ffffff;
+    border-radius:12px;
+    border:2px solid #eee;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    transition:0.3s;
+}
+
+/* Button */
+button{
+    background:#6c63ff;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* Hover Effect */
+button:hover{
+    background:#574bff;
+    transform:scale(1.05);
+}
+
+/* Color Code Text */
+#colorcode{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+    color:#333;
+}
+@media (max-width:400px) {
+   @media (max-width:480px){
+
+.container{
+    padding:15px;
+}
+
+h1{
+    font-size:20px;
+}
+
+.box{
+    height:150px;
+    font-size:18px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+}
+
+}
+    
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="head">Random Color Generator</h1>
+
+<div class="box"></div>
+
+<button id="btn">Generate Color</button>
+
+<p id="colorcode">#ffffff</p>
+
+</div>
+
+<script>
+
+let btn = document.getElementById('btn');
+let colorCode = document.getElementById('colorcode');
+let box = document.querySelector('.box');
+let head = document.getElementById('head');
+
+function generateColor(){
+
+    const letters = "0123456789ABCDEF";
+    let code = "#";
+
+    for(let i=0; i<6; i++){
+        code += letters[Math.floor(Math.random() * 16)];
+    }
+
+    return code;
+}
+
+btn.addEventListener('click', function(){
+
+    const randomColor = generateColor();
+
+    box.style.background = randomColor;
+box.style.boxShadow = "3px 5px 15px " + randomColor;
+    colorCode.textContent = randomColor;
+    document.body.style.background = randomColor;
+  head.style.color = randomColor;
+
+});
+
+</script>
+
+</body>
+</html>
